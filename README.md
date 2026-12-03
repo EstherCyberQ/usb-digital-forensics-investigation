@@ -1,29 +1,30 @@
 # Digital Forensics Investigation of a USB Drive
 
-**Academic case study · Disk image verification · Deleted file recovery · Metadata analysis**
+**Academic case study · Forensic image verification · File artifact analysis · FTK Imager · Autopsy**
 
-I examined a forensic image of a USB drive provided for a simulated investigation. My objectives were to verify the image against its acquisition record, identify relevant artifacts, and explain which conclusions the evidence supported.
+I examined a forensic image of a USB drive provided for a simulated investigation. My objectives were to verify the image against its reference hashes, examine relevant files and metadata, and document which artifacts supported the case findings.
 
-## Evidence integrity
+## Forensic image verification
 
-I used FTK Imager to verify the supplied forensic image. Both the MD5 and SHA-1 values matched those in the accompanying acquisition record. I documented the result before examining the image in Autopsy.
+I used FTK Imager to compare the computed MD5 and SHA-1 hashes with the stored verification values. Both results showed a match, and FTK Imager reported no bad blocks in the image.
 
-## Investigation workflow
+![FTK Imager showing matching MD5 and SHA-1 verification results](./ftk-image-verification.webp)
 
-| Step | Tool | What I examined |
-| --- | --- | --- |
-| Verify the forensic image | FTK Imager | Compared the calculated hashes with the acquisition record and recorded the match. |
-| Examine the USB contents | Autopsy | Reviewed the file system and identified artifacts relevant to the investigation. |
-| Recover deleted evidence | Autopsy | Examined a deleted image that was relevant to the case. |
-| Analyze metadata | Autopsy | Reviewed image metadata and timestamps to add context to the recovered artifact. |
-| Document findings | Case report | Linked the answers to the relevant files, metadata, or verification results. |
+*FTK Imager verification results for the supplied USB image.*
 
-## Key findings
+## Artifact examination in Autopsy
 
-- **Image integrity.** FTK Imager reported a match for both hashes listed in the acquisition record.
-- **Deleted artifact.** I recovered and examined a deleted image from the USB evidence.
-- **Corroboration.** I used file contents and metadata together to assess the context of the evidence. A timestamp can help place an artifact in the sequence of events, but it does not identify who performed an action on its own.
+I examined the file system and reviewed file contents and timestamps to answer the questions in the case. One artifact, listed as `carta.txt`, rendered as a photograph in Autopsy. The photograph showed a shipping container with a visible identifier, which I recorded as a lead in the investigation.
+
+## Findings and interpretation
+
+| Evidence | What it supported |
+| --- | --- |
+| Matching MD5 and SHA-1 values | The supplied image matched the reference verification values. |
+| Photograph displayed under `carta.txt` | Reviewing the content revealed a case-relevant artifact that the file extension alone would not have suggested. |
+| Identifier visible in the photograph | The image provided a container identifier that could be checked against other case evidence. |
+| Filesystem timestamps | The timestamps added context to the file entry. Identifying who performed an action would require separate evidence. |
 
 ## Scope
 
-This case focused on examining an existing forensic image. The acquisition record provided the reference hashes, and my work covered verification, artifact analysis, and reporting.
+My work began with the supplied forensic image and covered verification, artifact examination, and reporting.
